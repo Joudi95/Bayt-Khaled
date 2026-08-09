@@ -1,0 +1,2278 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayt Khaled Restaurant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand-primary: #081e3f;
+      --brand-secondary: #7a8f71;
+      --brand-accent: #c7b784;
+      --brand-surface: #f7f1e8;
+      --brand-surface-soft: rgba(247, 241, 232, 0.92);
+      --brand-card: rgba(255, 255, 250, 0.96);
+      --brand-input: rgba(255, 255, 250, 0.95);
+      --brand-border-color: rgba(111, 123, 132, 0.16);
+      --brand-border-soft: rgba(111, 123, 132, 0.10);
+      --brand-text: #1d2735;
+      --brand-heading: #081e3f;
+      --brand-muted: #5f6d73;
+      --brand-accent-strong: #ae9d6f;
+      --brand-hover: #0e2c67;
+      --body-bg: radial-gradient(circle at top left, rgba(199, 179, 118, 0.12), transparent 30%), #f6f1e8;
+      --shadow-soft: 0 18px 50px rgba(12, 18, 30, 0.08);
+      --font-en: "Times New Roman", Georgia, serif;
+      --font-ar: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-en);
+      background: var(--body-bg);
+      color: var(--brand-text);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    body[data-theme="dark"] {
+      color-scheme: dark;
+      --brand-surface: #16243f;
+      --brand-surface-soft: rgba(24, 36, 63, 0.92);
+      --brand-border-color: rgba(255,255,255,0.12);
+      --brand-border-soft: rgba(255,255,255,0.08);
+      --brand-text: #f2efe5;
+      --brand-heading: #f8f4ec;
+      --brand-muted: #9aa3ae;
+      --brand-card: rgba(22, 34, 55, 0.92);
+      --brand-input: rgba(23, 34, 57, 0.96);
+      --body-bg: radial-gradient(circle at top left, rgba(117, 134, 111, 0.14), transparent 28%), radial-gradient(circle at bottom right, rgba(30, 45, 67, 0.18), transparent 32%), #081226;
+    }
+
+    .brand-bg { background: var(--brand-primary); }
+    .brand-ring { box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 20px 50px rgba(12,18,30,0.14); }
+    .brand-card { background: var(--brand-card); backdrop-filter: blur(10px); border-color: var(--brand-border-color); }
+    .brand-button { background: var(--brand-primary); }
+    .brand-button:hover { background: var(--brand-hover); }
+    .brand-outline { border-color: var(--brand-border-soft); }
+    .brand-border { border-color: var(--brand-border-color); }
+    .glass-panel {
+      background: var(--brand-surface-soft);
+      border: 1px solid rgba(111,123,132,0.12);
+      box-shadow: var(--shadow-soft);
+    }
+    .input-soft {
+      background: var(--brand-input);
+      border: 1px solid var(--brand-border-soft);
+      color: var(--brand-text);
+    }
+    .input-soft::placeholder {
+      color: rgba(93, 100, 106, 0.7);
+    }
+    .input-soft:focus {
+      border-color: var(--brand-accent-strong);
+      box-shadow: 0 0 0 3px rgba(199, 179, 118, 0.18);
+    }
+    .hover-sage-soft:hover { background: rgba(122, 143, 113, 0.12); }
+    .bg-splash { background: radial-gradient(circle at top, rgba(255,255,255,0.18), transparent 25%), var(--brand-primary); }
+    .bg-login-hero { background: radial-gradient(circle at top left, rgba(199, 179, 118, 0.18), transparent 30%), linear-gradient(180deg, rgba(8, 30, 63, 0.95), rgba(122, 143, 113, 0.75)); }
+    .bg-login-overlay { background: radial-gradient(circle at top right, rgba(255,246,218,0.25), transparent 22%), radial-gradient(circle at bottom left, rgba(255,255,255,0.1), transparent 20%); }
+    .status-muted { background: rgba(111, 123, 131, 0.12); color: var(--brand-muted); }
+    .status-warning { background: rgba(199, 179, 118, 0.18); color: #8b7c53; }
+    .status-critical { background: rgba(172, 98, 81, 0.16); color: #8b5343; }
+    .status-success { background: rgba(122, 143, 113, 0.16); color: #3d5a3e; }
+    .status-info { background: rgba(199, 179, 118, 0.14); color: #7a6d48; }
+    .status-notice { background: rgba(199, 179, 118, 0.09); color: var(--brand-secondary); }
+    .font-en { font-family: var(--font-en); }
+    .font-ar { font-family: var(--font-ar); }
+    body[data-language="ar"] { direction: rtl; font-family: var(--font-ar); }
+    body[data-language="en"] { direction: ltr; font-family: var(--font-en); }
+    .text-brand-heading { color: var(--brand-heading); }
+    .text-secondary { color: var(--brand-secondary); }
+    .text-muted { color: var(--brand-muted); }
+    .text-accent { color: var(--brand-accent); }
+    .text-accent-strong { color: var(--brand-accent-strong); }
+    .bg-surface { background: var(--brand-surface); }
+    .bg-surface-soft { background: var(--brand-surface-soft); }
+    .bg-surface-alt { background: rgba(247, 241, 232, 0.72); }
+    .bg-champagne { background: rgba(199, 179, 118, 0.18); }
+    .bg-sage-soft { background: rgba(122, 143, 113, 0.14); }
+    .bg-cream { background: #f7f1e8; }
+    .bg-cream-soft { background: #f9f5ed; }
+    .bg-cream-light { background: #fbf7f0; }
+    .bg-rose-cream { background: #f8f2e9; }
+    .bg-rose-soft { background: #f5efe6; }
+    .bg-table-header { background: #f4eee6; }
+    .bg-field-soft { background: #f3efe8; }
+    .text-cream { color: #efe4cf; }
+    .text-wood { color: var(--brand-heading); }
+    .text-warm { color: var(--brand-accent); }
+    .text-warm-strong { color: var(--brand-accent-strong); }
+    .text-sage-dark { color: var(--brand-secondary); }
+    .text-sage-muted { color: var(--brand-muted); }
+    .text-critical { color: #8b5343; }
+    .accent-brand { accent-color: var(--brand-primary); }
+    .border-brand-soft { border-color: rgba(117, 134, 111, 0.12); }
+    .border-brand-cream { border-color: rgba(203, 185, 137, 0.16); }
+    .border-sage { border-color: rgba(117, 134, 111, 0.18); }
+    .border-soft { border-color: var(--brand-border-soft); }
+    .tab-active {
+      background: rgba(117, 134, 111, 0.14);
+      color: var(--brand-primary);
+    }
+    .list-heading { color: var(--brand-muted); }
+    .icon-dot {
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 9999px;
+    }
+
+    .fade-in { animation: fadeIn 0.9s ease forwards; }
+    .fade-out { animation: fadeOut 0.8s ease forwards; }
+    .slide-fade { animation: slideFade 0.8s ease forwards; }
+    .logo-breath { animation: logoBreath 3s ease-in-out infinite; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes logoBreath {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+
+    .glass-panel {
+      background: var(--brand-surface-soft);
+      border: 1px solid rgba(14,33,65,0.08);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .input-soft {
+      background: var(--brand-input);
+      border: 1px solid var(--brand-border-soft);
+      color: var(--brand-text);
+    }
+
+    .input-soft:focus {
+      border-color: var(--brand-accent-strong);
+      box-shadow: 0 0 0 3px rgba(203, 185, 137, 0.18);
+    }
+
+    .icon-dot {
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 9999px;
+    }
+
+    .grid-cols-dashboard {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    @media (min-width: 1024px) {
+      .grid-cols-dashboard { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .tag-pill {
+      background: rgba(117,134,111,0.14);
+      color: var(--brand-secondary);
+    }
+
+    .support-menu {
+      min-width: 180px;
+      background: white;
+      box-shadow: 0 18px 40px rgba(32, 22, 18, 0.12);
+      border-radius: 14px;
+      border: 1px solid rgba(117,134,111,0.14);
+    }
+
+    body[data-theme="dark"] .support-menu {
+      background: rgba(32, 40, 45, 0.96);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+      border-color: rgba(255,255,255,0.08);
+    }
+
+    body[data-theme="dark"] .support-menu p {
+      color: var(--brand-text);
+    }
+
+    .chart-bar {
+      background: linear-gradient(180deg, rgba(199,179,118,1), rgba(122,143,113,0.85));
+      border-radius: 999px;
+    }
+
+    .bar-present { background: #7a8f71; }
+    .bar-absent { background: #b37b3c; }
+    .bar-leave { background: #8b5343; }
+
+    body[data-theme="dark"] .chart-bar {
+      background: linear-gradient(180deg, rgba(199,179,118,0.95), rgba(122,143,113,0.95));
+    }
+
+    .bg-white { background-color: #ffffff; }
+    body[data-theme="dark"] .bg-white {
+      background-color: rgba(255,255,255,0.08) !important;
+    }
+    body[data-theme="dark"] .bg-cream,
+    body[data-theme="dark"] .bg-cream-soft,
+    body[data-theme="dark"] .bg-cream-light,
+    body[data-theme="dark"] .bg-rose-cream,
+    body[data-theme="dark"] .bg-rose-soft,
+    body[data-theme="dark"] .bg-table-header,
+    body[data-theme="dark"] .bg-field-soft,
+    body[data-theme="dark"] .bg-sage-soft,
+    body[data-theme="dark"] .bg-surface-alt {
+      background-color: rgba(255,255,255,0.06) !important;
+    }
+
+    body[data-theme="dark"] .text-wood,
+    body[data-theme="dark"] .text-secondary,
+    body[data-theme="dark"] .text-sage-dark,
+    body[data-theme="dark"] .text-sage-muted,
+    body[data-theme="dark"] .text-warm-strong,
+    body[data-theme="dark"] .text-warm,
+    body[data-theme="dark"] .text-critical {
+      color: var(--brand-text) !important;
+    }
+
+    body[data-theme="dark"] .border-brand-border,
+    body[data-theme="dark"] .border {
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+
+    body[data-theme="dark"] .rounded-3xl,
+    body[data-theme="dark"] .rounded-[32px],
+    body[data-theme="dark"] .rounded-[28px],
+    body[data-theme="dark"] .rounded-[30px] {
+      border-color: rgba(255,255,255,0.08) !important;
+    }
+
+    .tab-active {
+      background: rgba(117,134,111,0.14);
+      color: var(--brand-primary);
+    }
+
+    .list-heading { color: var(--brand-muted); }
+  </style>
+</head>
+<body>
+  <div id="app" class="min-h-screen"></div>
+
+  <script>
+    const appRoot = document.getElementById('app');
+    const STORAGE_KEYS = {
+      users: 'bk_users',
+      session: 'bk_session',
+      theme: 'bk_theme',
+      inventory: 'bk_inventory',
+      consumption: 'bk_consumption',
+      complaints: 'bk_complaints',
+      employees: 'bk_employees',
+      attendance: 'bk_attendance',
+      tipsHistory: 'bk_tips_history',
+      leaveRequests: 'bk_leave_requests',
+      sales: 'bk_sales',
+      tipsDistribution: 'bk_tips_distribution'
+    };
+
+    const defaultUsers = [
+      { username: 'Khaled', role: 'generalManager', password: 'KH9687' },
+      { username: 'Ahmed', role: 'operationsManager', password: 'AH7465' },
+      { username: 'Obada', role: 'hrManager', password: 'OB5243' }
+    ];
+
+    const defaultInventory = [
+      { id: 'inv-1', name: 'Olive Oil', category: 'Cooking', quantity: 32, unit: 'L', min: 8, status: 'In Stock', history: [] },
+      { id: 'inv-2', name: 'Tomato Paste', category: 'Pantry', quantity: 18, unit: 'kg', min: 6, status: 'In Stock', history: [] },
+      { id: 'inv-3', name: 'Labneh', category: 'Dairy', quantity: 10, unit: 'kg', min: 5, status: 'In Stock', history: [] },
+      { id: 'inv-4', name: 'Chicken', category: 'Protein', quantity: 5, unit: 'kg', min: 4, status: 'Low Stock', history: [] },
+      { id: 'inv-5', name: 'Rice', category: 'Grains', quantity: 2, unit: 'kg', min: 4, status: 'Low Stock', history: [] },
+      { id: 'inv-6', name: 'Mint Leaves', category: 'Herbs', quantity: 0, unit: 'bunches', min: 2, status: 'Out of Stock', history: [] }
+    ];
+
+    const defaultSales = [
+      { date: '2026-08-10', amount: 1285, description: 'Lunch shift' },
+      { date: '2026-08-09', amount: 1420, description: 'Dinner shift' },
+      { date: '2026-08-08', amount: 1140, description: 'Mixed service' },
+      { date: '2026-08-07', amount: 1350, description: 'Weekend preview' },
+      { date: '2026-08-06', amount: 1180, description: 'Busy evening' },
+      { date: '2026-08-05', amount: 1290, description: 'Special menu' },
+      { date: '2026-08-04', amount: 1050, description: 'Service review' }
+    ];
+
+    const defaultConsumption = [
+      { id: 'cons-1', itemId: 'inv-1', name: 'Olive Oil', used: 4, unit: 'L', date: '2026-08-10' },
+      { id: 'cons-2', itemId: 'inv-4', name: 'Chicken', used: 1, unit: 'kg', date: '2026-08-10' },
+      { id: 'cons-3', itemId: 'inv-5', name: 'Rice', used: 2, unit: 'kg', date: '2026-08-09' },
+      { id: 'cons-4', itemId: 'inv-2', name: 'Tomato Paste', used: 1, unit: 'kg', date: '2026-08-09' }
+    ];
+
+    const defaultComplaints = [
+      { id: 'cmp-1', title: 'Order delay', description: 'Customer reported a longer than usual service time.', date: '2026-08-09', status: 'Resolved', priority: 'Medium' },
+      { id: 'cmp-2', title: 'Missing garnish', description: 'A table received a dish without its finishing garnish.', date: '2026-08-10', status: 'Pending', priority: 'Low' }
+    ];
+
+    const defaultEmployees = [
+      { id: 'emp-1', name: 'Salma Nasser', title: 'Server', department: 'Dining', phone: '0591239874', status: 'Active' },
+      { id: 'emp-2', name: 'Rami Zahran', title: 'Chef', department: 'Kitchen', phone: '0595578123', status: 'Active' },
+      { id: 'emp-3', name: 'Lina Odeh', title: 'Hostess', department: 'Reception', phone: '0598874411', status: 'On Leave' },
+      { id: 'emp-4', name: 'Fadi Ali', title: 'Barista', department: 'Beverage', phone: '0596652331', status: 'Inactive' }
+    ];
+
+    const defaultAttendance = [
+      { id: 'att-1', employeeId: 'emp-1', name: 'Salma Nasser', date: '2026-08-10', checkIn: '09:02', checkOut: '', status: 'Present' },
+      { id: 'att-2', employeeId: 'emp-2', name: 'Rami Zahran', date: '2026-08-10', checkIn: '08:55', checkOut: '', status: 'Present' }
+    ];
+
+    const defaultTipsHistory = [
+      { id: 'tip-1', date: '2026-08-09', total: 420, employees: ['Salma Nasser', 'Rami Zahran'], share: 210 },
+      { id: 'tip-2', date: '2026-08-05', total: 510, employees: ['Salma Nasser', 'Lina Odeh'], share: 255 }
+    ];
+
+    const defaultLeaveRequests = [
+      { id: 'leave-1', employeeName: 'Lina Odeh', leaveType: 'Sick Leave', start: '2026-08-15', end: '2026-08-17', days: 3, status: 'Pending' },
+      { id: 'leave-2', employeeName: 'Fadi Ali', leaveType: 'Personal', start: '2026-08-12', end: '2026-08-12', days: 1, status: 'Approved' }
+    ];
+
+    const dictionary = {
+      en: {
+        splashTitle: 'Bayt Khaled Restaurant',
+        splashSubtitle: 'Restaurant Internal Management System',
+        loginTitle: 'Bayt Khaled Restaurant',
+        loginSubtitle: 'Restaurant Internal Management System',
+        username: 'Username',
+        password: 'Password',
+        showPassword: 'Show Password',
+        hidePassword: 'Hide Password',
+        loginButton: 'Login',
+        contactSupport: 'Contact Support',
+        invalidCredentials: 'Invalid username or password.',
+        dashboard: 'Dashboard',
+        menu: 'Menu',
+        lightMode: 'Light Mode',
+        darkMode: 'Dark Mode',
+        sales: 'Sales',
+        inventory: 'Inventory',
+        tips: 'Tips',
+        passwordManagement: 'Password Management',
+        logout: 'Logout',
+        generalManager: 'General Manager',
+        operationsManager: 'Operations Manager',
+        hrManager: 'HR Manager',
+        todaySales: "Today's Sales",
+        weeklySales: 'Weekly Sales',
+        monthlySales: 'Monthly Sales',
+        totalInventoryItems: 'Total Inventory Items',
+        lowStockItems: 'Low Stock Items',
+        todaysTips: "Today's Tips",
+        totalTips: 'Total Tips',
+        inventoryManagement: 'Inventory Management',
+        materialConsumption: 'Material Consumption',
+        complaints: 'Complaints',
+        prediction: "Tomorrow's Prediction",
+        totalEmployees: 'Total Employees',
+        presentToday: 'Present Today',
+        absentToday: 'Absent Today',
+        onLeave: 'Employees on Leave',
+        pendingLeave: 'Pending Leave Requests',
+        tipsDistributed: 'Total Tips Distributed',
+        employees: 'Employees',
+        attendance: 'Attendance',
+        tipsDistribution: 'Tips Distribution',
+        leaveManagement: 'Leave Management',
+        hrReports: 'HR Reports',
+        hrReview: 'HR Review',
+        employeeManagement: 'Employee Management',
+        addItem: 'Add Item',
+        editItem: 'Edit Item',
+        deleteItem: 'Delete',
+        addComplaint: 'Add Complaint',
+        viewDetails: 'View Details',
+        markResolved: 'Mark Resolved',
+        changePassword: 'Change Password',
+        usernameLabel: 'Username',
+        newPassword: 'New Password',
+        confirmPassword: 'Confirm Password',
+        update: 'Update',
+        addEmployee: 'Add Employee',
+        editEmployee: 'Edit Employee',
+        search: 'Search',
+        filter: 'Filter',
+        status: 'Status',
+        urgent: 'High',
+        addLeave: 'Add Leave Request',
+        approve: 'Approve',
+        reject: 'Reject',
+        totalTipsText: 'Total Tips',
+        eligibleEmployees: 'Eligible Employees',
+        amountPerEmployee: 'Amount Per Employee',
+        distributionDate: 'Distribution Date',
+        confirmDistribution: 'Confirm Distribution',
+        totalInventory: 'Total Inventory Items',
+        lowStock: 'Low Stock Items',
+        todaysConsumption: "Today's Material Consumption",
+        itemsNeedingRestock: 'Items Needing Restocking Tomorrow',
+        estimatedDemand: 'Estimated Demand',
+        recommendedQuantity: 'Recommended Quantity',
+        predictionStatus: 'Prediction Status',
+        sufficientStock: 'Sufficient Stock',
+        needsRestocking: 'Needs Restocking',
+        critical: 'Critical',
+        pending: 'Pending',
+        inProgress: 'In Progress',
+        resolved: 'Resolved',
+        active: 'Active',
+        onLeaveStatus: 'On Leave',
+        inactive: 'Inactive',
+        checkIn: 'Check-in',
+        checkOut: 'Check-out',
+        date: 'Date',
+        itemName: 'Item Name',
+        category: 'Category',
+        quantity: 'Quantity',
+        unit: 'Unit',
+        minStockLevel: 'Minimum Stock Level',
+        stockStatus: 'Stock Status',
+        description: 'Description',
+        priority: 'Priority',
+        title: 'Title',
+        total: 'Total',
+        amount: 'Amount',
+        employeeName: 'Employee Name',
+        jobTitle: 'Job Title',
+        department: 'Department',
+        phoneNumber: 'Phone Number',
+        employmentStatus: 'Employment Status',
+        remainingQuantity: 'Remaining Quantity',
+        distributionHistory: 'Distribution History',
+        requestDetails: 'Request Details',
+        tipsHistory: 'Tips History',
+        employeeStatus: 'Employee Status',
+        attendanceHistory: 'Attendance History',
+        eligible: 'Eligible',
+        searchPlaceholder: 'Search by name or title...',
+        noRecords: 'No records found.',
+        supportPhone: '0571416456'
+      },
+      ar: {
+        splashTitle: 'بيت خالد للمطاعم',
+        splashSubtitle: 'نظام إدارة داخلي للمطعم',
+        loginTitle: 'بيت خالد للمطاعم',
+        loginSubtitle: 'نظام إدارة داخلي للمطعم',
+        username: 'اسم المستخدم',
+        password: 'كلمة المرور',
+        showPassword: 'إظهار كلمة المرور',
+        hidePassword: 'إخفاء كلمة المرور',
+        loginButton: 'تسجيل الدخول',
+        contactSupport: 'الاتصال بالدعم',
+        invalidCredentials: 'اسم المستخدم أو كلمة المرور غير صحيحة.',
+        dashboard: 'لوحة التحكم',
+        menu: 'القائمة',
+        lightMode: 'وضع النهار',
+        darkMode: 'وضع الليل',
+        sales: 'المبيعات',
+        inventory: 'المخزون',
+        tips: 'الإكرامية',
+        passwordManagement: 'إدارة كلمات المرور',
+        logout: 'تسجيل الخروج',
+        generalManager: 'المدير العام',
+        operationsManager: 'مدير العمليات',
+        hrManager: 'الموارد البشرية',
+        todaySales: 'مبيعات اليوم',
+        weeklySales: 'مبيعات الأسبوع',
+        monthlySales: 'مبيعات الشهر',
+        totalInventoryItems: 'إجمالي عدد المخزون',
+        lowStockItems: 'عناصر المخزون المنخفضة',
+        todaysTips: 'الإكرامية اليوم',
+        totalTips: 'إجمالي الإكرامية',
+        inventoryManagement: 'إدارة المخزون',
+        materialConsumption: 'استهلاك المواد',
+        complaints: 'الشكاوى',
+        prediction: 'توقع الاحتياج',
+        totalEmployees: 'إجمالي الموظفين',
+        presentToday: 'متواجدون اليوم',
+        absentToday: 'غير متواجدين اليوم',
+        onLeave: 'الموظفون في إجازة',
+        pendingLeave: 'طلبات الإجازة المعلقة',
+        tipsDistributed: 'إجمالي الإكرامية الموزعة',
+        employees: 'الموظفون',
+        attendance: 'الحضور',
+        tipsDistribution: 'توزيع الإكرامية',
+        leaveManagement: 'إدارة الإجازات',
+        hrReports: 'تقارير الموارد البشرية',
+        hrReview: 'مراجعة الموارد البشرية',
+        employeeManagement: 'إدارة الموظفين',
+        addItem: 'إضافة عنصر',
+        editItem: 'تعديل العنصر',
+        deleteItem: 'حذف',
+        addComplaint: 'إضافة شكوى',
+        viewDetails: 'عرض التفاصيل',
+        markResolved: 'تم الحل',
+        changePassword: 'تغيير كلمة المرور',
+        usernameLabel: 'اسم المستخدم',
+        newPassword: 'كلمة المرور الجديدة',
+        confirmPassword: 'تأكيد كلمة المرور',
+        update: 'تحديث',
+        addEmployee: 'إضافة موظف',
+        editEmployee: 'تعديل الموظف',
+        search: 'بحث',
+        filter: 'تصفية',
+        status: 'الحالة',
+        urgent: 'عاجل',
+        addLeave: 'إضافة طلب إجازة',
+        approve: 'الموافقة',
+        reject: 'رفض',
+        totalTipsText: 'إجمالي الإكرامية',
+        eligibleEmployees: 'الموظفون المؤهلون',
+        amountPerEmployee: 'المبلغ لكل موظف',
+        distributionDate: 'تاريخ التوزيع',
+        confirmDistribution: 'تأكيد التوزيع',
+        totalInventory: 'إجمالي عدد المخزون',
+        lowStock: 'عناصر تحتاج إعادة تخزين',
+        todaysConsumption: 'استهلاك المواد اليوم',
+        itemsNeedingRestock: 'العناصر التي تحتاج إعادة تخزين',
+        estimatedDemand: 'الطلب المقدر',
+        recommendedQuantity: 'الكمية الموصى بها',
+        predictionStatus: 'حالة التنبؤ',
+        sufficientStock: 'كمية كافية',
+        needsRestocking: 'بحاجة لإعادة التخزين',
+        critical: 'حرج',
+        pending: 'قيد الانتظار',
+        inProgress: 'قيد التنفيذ',
+        resolved: 'تم الحل',
+        active: 'نشط',
+        onLeaveStatus: 'في إجازة',
+        inactive: 'غير نشط',
+        checkIn: 'تسجيل الدخول',
+        checkOut: 'تسجيل الخروج',
+        date: 'التاريخ',
+        itemName: 'اسم العنصر',
+        category: 'الفئة',
+        quantity: 'الكمية',
+        unit: 'الوحدة',
+        minStockLevel: 'الحد الأدنى للمخزون',
+        stockStatus: 'حالة المخزون',
+        description: 'الوصف',
+        priority: 'الأولوية',
+        title: 'العنوان',
+        total: 'الإجمالي',
+        amount: 'المبلغ',
+        employeeName: 'اسم الموظف',
+        jobTitle: 'المسمى الوظيفي',
+        department: 'القسم',
+        phoneNumber: 'رقم الهاتف',
+        employmentStatus: 'حالة التوظيف',
+        remainingQuantity: 'الكمية المتبقية',
+        distributionHistory: 'سجل التوزيع',
+        requestDetails: 'تفاصيل الطلب',
+        tipsHistory: 'سجل الإكرامية',
+        employeeStatus: 'حالة الموظف',
+        attendanceHistory: 'سجل الحضور',
+        eligible: 'مؤهل',
+        searchPlaceholder: 'ابحث بالاسم أو المسمى...',
+        noRecords: 'لا توجد سجلات.',
+        supportPhone: '0571416456'
+      }
+    };
+
+    const state = {
+      lang: 'en',
+      currentPage: 'splash',
+      activeUser: null,
+      selectedSection: null,
+      supportMenuOpen: false,
+      searchQuery: '',
+      filterStatus: 'All',
+      currentEdit: null,
+      currentEmployeeEdit: null,
+      complaintDetail: null,
+      selectedTipEmployees: [],
+      selectedDateFilter: '',
+      currentAttendanceDate: new Date().toISOString().slice(0,10),
+      theme: 'light'
+    };
+
+    function getText(key) {
+      return dictionary[state.lang][key] || dictionary.en[key] || key;
+    }
+
+    function setStorage(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    function getStorage(key, defaultValue) {
+      const raw = localStorage.getItem(key);
+      if (!raw) return defaultValue;
+      try { return JSON.parse(raw); } catch { return defaultValue; }
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.dataset.theme = theme;
+      localStorage.setItem(STORAGE_KEYS.theme, theme);
+    }
+
+    function applyLanguage() {
+      document.body.dataset.language = state.lang;
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.body.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      renderThemeButtons();
+    }
+
+    function renderThemeButtons() {
+      document.querySelectorAll('#themeToggleBtn').forEach(btn => {
+        btn.textContent = state.theme === 'dark' ? getText('lightMode') : getText('darkMode');
+      });
+    }
+
+    function renderLoginThemeButtons() {
+      renderThemeButtons();
+    }
+
+    function secureToken(username, password) {
+      return btoa(`${username}:${password}`);
+    }
+
+    function initializeData() {
+      if (!localStorage.getItem(STORAGE_KEYS.users)) {
+        setStorage(STORAGE_KEYS.users, defaultUsers);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.inventory)) {
+        setStorage(STORAGE_KEYS.inventory, defaultInventory);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.sales)) {
+        setStorage(STORAGE_KEYS.sales, defaultSales);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.consumption)) {
+        setStorage(STORAGE_KEYS.consumption, defaultConsumption);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.complaints)) {
+        setStorage(STORAGE_KEYS.complaints, defaultComplaints);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.employees)) {
+        setStorage(STORAGE_KEYS.employees, defaultEmployees);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.attendance)) {
+        setStorage(STORAGE_KEYS.attendance, defaultAttendance);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.tipsHistory)) {
+        setStorage(STORAGE_KEYS.tipsHistory, defaultTipsHistory);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.leaveRequests)) {
+        setStorage(STORAGE_KEYS.leaveRequests, defaultLeaveRequests);
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.tipsDistribution)) {
+        setStorage(STORAGE_KEYS.tipsDistribution, []);
+      }
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+      applyTheme(savedTheme || 'light');
+    }
+
+    function validateSession() {
+      const session = getStorage(STORAGE_KEYS.session, null);
+      if (!session?.username || !session?.token) return null;
+      const users = getStorage(STORAGE_KEYS.users, []);
+      const user = users.find(u => u.username === session.username);
+      if (!user) return null;
+      const validToken = secureToken(user.username, user.password);
+      if (session.token !== validToken) return null;
+      return user;
+    }
+
+    function saveSession(user) {
+      const token = secureToken(user.username, user.password);
+      setStorage(STORAGE_KEYS.session, { username: user.username, token });
+    }
+
+    function clearSession() {
+      localStorage.removeItem(STORAGE_KEYS.session);
+      state.activeUser = null;
+      state.selectedSection = null;
+      renderLogin();
+    }
+
+    function brandIcon() {
+      return `
+        <div class="w-16 h-16 rounded-3xl brand-bg flex items-center justify-center shadow-lg logo-breath">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.5C8.1 2.5 5 5.6 5 9.5C5 15.3 12 21.5 12 21.5C12 21.5 19 15.3 19 9.5C19 5.6 15.9 2.5 12 2.5Z" fill="#fff" opacity="0.88"/>
+            <path d="M12 7.5C10.62 7.5 9.5 8.62 9.5 10C9.5 11.38 10.62 12.5 12 12.5C13.38 12.5 14.5 11.38 14.5 10C14.5 8.62 13.38 7.5 12 7.5Z" fill="#f7d9c6"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function renderSplash() {
+      appRoot.innerHTML = `
+        <div class="splash-screen min-h-screen flex items-center justify-center px-6 py-10 text-white bg-splash">
+          <div class="max-w-xl text-center space-y-6 fade-in">
+            <div class="mx-auto ${state.lang === 'ar' ? 'rtl' : ''}">
+              ${brandIcon()}
+            </div>
+            <div class="space-y-3">
+              <h1 class="text-4xl md:text-5xl font-semibold tracking-tight">${getText('splashTitle')}</h1>
+              <p class="text-lg md:text-xl text-cream">${getText('splashSubtitle')}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLogin() {
+      applyLanguage();
+      state.currentPage = 'login';
+      state.supportMenuOpen = false;
+      state.searchQuery = '';
+      appRoot.innerHTML = `
+        <div class="min-h-screen flex flex-col lg:flex-row items-center justify-center px-4 py-8">
+          <div class="w-full max-w-2xl bg-white brand-card rounded-[32px] border border-brand-border shadow-xl overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-brand-border bg-surface">
+              <div class="flex items-center gap-3">
+                ${brandIcon()}
+                <div>
+                  <p class="text-sm text-secondary font-medium">${getText('loginTitle')}</p>
+                  <p class="text-xs text-secondary">${getText('loginSubtitle')}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 relative">
+                <button id="supportToggle" class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-brand-border text-sm text-secondary hover-sage-soft transition">
+                  <span>${getText('contactSupport')}</span>
+                  <span class="icon-dot"></span>
+                </button>
+                <select id="languageSelector" class="input-soft rounded-full px-3 py-2 text-sm outline-none">
+                  <option value="en">English</option>
+                  <option value="ar">العربية</option>
+                </select>
+                <button id="themeToggleBtn" class="rounded-full border border-brand-border px-4 py-2 text-sm text-secondary hover-sage-soft transition">${state.theme === 'dark' ? getText('lightMode') : getText('darkMode')}</button>
+                <div id="supportMenu" class="support-menu absolute right-0 top-full mt-3 hidden p-4">
+                  <p class="text-sm text-secondary">${getText('contactSupport')}</p>
+                  <p class="mt-2 text-lg font-semibold text-brand-heading">${getText('supportPhone')}</p>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-0">
+              <div class="p-8 lg:p-10">
+                <div class="max-w-md mx-auto space-y-8">
+                  <div class="space-y-3">
+                    <h2 class="text-3xl font-semibold text-brand-heading">${getText('loginTitle')}</h2>
+                    <p class="text-sm text-secondary">${getText('loginSubtitle')}</p>
+                  </div>
+                  <div class="space-y-5">
+                    <div>
+                      <label class="block text-sm font-medium text-secondary mb-2">${getText('username')}</label>
+                      <input id="usernameInput" type="text" autocomplete="off" class="w-full rounded-3xl px-4 py-3 input-soft focus:ring-0" />
+                    </div>
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between">
+                        <label class="block text-sm font-medium text-secondary">${getText('password')}</label>
+                      </div>
+                      <div class="relative">
+                        <input id="passwordInput" type="password" autocomplete="new-password" class="w-full rounded-3xl px-4 py-3 input-soft focus:ring-0" />
+                        <button id="showPasswordBtn" type="button" class="absolute inset-y-0 right-3 inline-flex items-center text-sm text-accent font-semibold">${getText('showPassword')}</button>
+                      </div>
+                    </div>
+                    <div class="text-center">
+                      <button id="loginButton" class="w-full brand-button text-white rounded-3xl px-5 py-3 text-sm font-semibold shadow-brand transition hover:shadow-lg">${getText('loginButton')}</button>
+                    </div>
+                    <p id="loginError" class="text-sm text-red-600 hidden"></p>
+                  </div>
+                </div>
+              </div>
+              <div class="hidden lg:block relative bg-login-hero text-white p-10">
+                <div class="absolute inset-0 opacity-80 bg-login-overlay"></div>
+                <div class="relative space-y-6">
+                  <div class="text-lg font-semibold">${getText('loginTitle')}</div>
+                  <p class="max-w-sm text-sm leading-6 text-cream">A polished internal management system for Bayt Khaled Restaurant. Secure access for authorized users only.</p>
+                  <div class="rounded-3xl border border-white/15 bg-white/10 p-5 shadow-lg">
+                    <h3 class="text-sm uppercase tracking-[0.24em] text-cream">Welcome back</h3>
+                    <p class="mt-3 text-2xl font-semibold">Enjoy a refined operations experience.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('languageSelector').value = state.lang;
+      document.getElementById('languageSelector').addEventListener('change', (event) => {
+        state.lang = event.target.value;
+        renderLogin();
+      });
+      const supportToggle = document.getElementById('supportToggle');
+      const supportMenu = document.getElementById('supportMenu');
+      supportToggle.addEventListener('click', (event) => {
+        state.supportMenuOpen = !state.supportMenuOpen;
+        supportMenu.classList.toggle('hidden', !state.supportMenuOpen);
+      });
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('#supportToggle') && !event.target.closest('#supportMenu')) {
+          state.supportMenuOpen = false;
+          supportMenu.classList.add('hidden');
+        }
+      });
+      document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+      renderThemeButtons();
+
+      document.getElementById('showPasswordBtn').addEventListener('click', () => {
+        const passwordInput = document.getElementById('passwordInput');
+        const button = document.getElementById('showPasswordBtn');
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          button.textContent = getText('hidePassword');
+        } else {
+          passwordInput.type = 'password';
+          button.textContent = getText('showPassword');
+        }
+      });
+
+      document.getElementById('loginButton').addEventListener('click', () => {
+        const username = document.getElementById('usernameInput').value.trim();
+        const password = document.getElementById('passwordInput').value.trim();
+        const loginError = document.getElementById('loginError');
+        loginError.classList.add('hidden');
+        if (!username || !password) {
+          loginError.textContent = getText('invalidCredentials');
+          loginError.classList.remove('hidden');
+          return;
+        }
+        const users = getStorage(STORAGE_KEYS.users, []);
+        const user = users.find(account => account.username === username && account.password === password);
+        if (!user) {
+          loginError.textContent = getText('invalidCredentials');
+          loginError.classList.remove('hidden');
+          return;
+        }
+        state.activeUser = user;
+        saveSession(user);
+        state.selectedSection = null;
+        renderDashboard();
+      });
+    }
+
+    function renderHeader() {
+      const userTitle = state.activeUser.role === 'generalManager' ? getText('generalManager') : state.activeUser.role === 'operationsManager' ? getText('operationsManager') : getText('hrManager');
+      const currentSectionLabel = getRoleSections().find(item => item.key === state.selectedSection)?.label || getText('dashboard');
+      return `
+        <div class="sticky-top bg-surface-soft border-b border-brand-border z-10 backdrop-blur-xl">
+          <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 px-6 py-5">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-3xl brand-bg flex items-center justify-center text-white text-lg font-semibold shadow-lg">
+                BK
+              </div>
+              <div>
+                <p class="text-sm text-secondary">${currentSectionLabel}</p>
+                <h1 class="text-2xl font-semibold text-brand-heading">${getText('splashTitle')} • ${userTitle}</h1>
+                <p class="text-sm text-secondary">${state.activeUser.username}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button id="themeToggleBtn" class="rounded-full border border-brand-border px-4 py-2 text-sm text-secondary hover-sage-soft transition">${state.theme === 'dark' ? getText('lightMode') : getText('darkMode')}</button>
+              <button id="logoutBtn" class="inline-flex items-center justify-center px-5 py-3 rounded-full brand-button text-white text-sm font-semibold shadow-lg transition">${getText('logout')}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSidebar(items) {
+      return `
+        <aside class="w-full lg:w-72 bg-white brand-card rounded-3xl border border-brand-border p-5 space-y-4 shadow-sm">
+          <div class="text-sm uppercase tracking-[0.16em] text-secondary font-semibold">${getText('menu')}</div>
+          <nav class="space-y-2">
+            ${items.map(item => `
+              <button data-key="${item.key}" class="w-full text-left rounded-2xl px-4 py-3 transition ${state.selectedSection === item.key ? 'tab-active font-semibold' : 'text-sage-dark hover:bg-cream-light'}">
+                ${item.label}
+              </button>
+            `).join('')}
+          </nav>
+        </aside>
+      `;
+    }
+
+    function formatCurrency(value) {
+      return `${Number(value).toLocaleString('en-US')} ر.س`;
+    }
+
+    function canManagePasswords() {
+      return state.activeUser?.role === 'generalManager';
+    }
+
+    function canManageInventory() {
+      return state.activeUser?.role === 'operationsManager';
+    }
+
+    function canManageHR() {
+      return state.activeUser?.role === 'hrManager';
+    }
+
+    function requirePermission(check, action) {
+      if (!check()) {
+        alert(`Permission denied: ${action}`);
+        return false;
+      }
+      return true;
+    }
+
+    function getRoleSections() {
+      if (state.activeUser?.role === 'generalManager') {
+        return [
+          { key: 'home', label: getText('dashboard') },
+          { key: 'sales', label: getText('sales') },
+          { key: 'inventory', label: getText('inventory') },
+          { key: 'tips', label: getText('tips') },
+          { key: 'passwordManagement', label: getText('passwordManagement') }
+        ];
+      }
+      if (state.activeUser?.role === 'operationsManager') {
+        return [
+          { key: 'home', label: getText('dashboard') },
+          { key: 'inventory', label: getText('inventory') },
+          { key: 'materialConsumption', label: getText('materialConsumption') },
+          { key: 'complaints', label: getText('complaints') },
+          { key: 'prediction', label: getText('prediction') }
+        ];
+      }
+      if (state.activeUser?.role === 'hrManager') {
+        return [
+          { key: 'home', label: getText('dashboard') },
+          { key: 'employees', label: getText('employeeManagement') },
+          { key: 'attendance', label: getText('attendance') },
+          { key: 'tipsDistribution', label: getText('tipsDistribution') },
+          { key: 'leaveManagement', label: getText('leaveManagement') },
+          { key: 'hrReports', label: getText('hrReports') }
+        ];
+      }
+      return [{ key: 'home', label: getText('dashboard') }];
+    }
+
+    function computeSalesSummary() {
+      const sales = getStorage(STORAGE_KEYS.sales, []);
+      const today = new Date().toISOString().slice(0,10);
+      const todaySales = sales.filter(s => s.date === today).reduce((acc,s) => acc + s.amount, 0);
+      const weeklySales = sales.slice(0,7).reduce((acc,s) => acc + s.amount, 0);
+      const monthlySales = sales.reduce((acc,s) => acc + s.amount, 0);
+      return { todaySales, weeklySales, monthlySales, history: sales };
+    }
+
+    function computeInventorySummary() {
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const total = inventory.length;
+      const lowStock = inventory.filter(item => item.status === 'Low Stock' || item.status === 'Out of Stock').length;
+      return { total, lowStock, items: inventory };
+    }
+
+    function computeTipsSummary() {
+      const tips = getStorage(STORAGE_KEYS.tipsHistory, []);
+      const today = new Date().toISOString().slice(0,10);
+      const todayTips = tips.filter(t => t.date === today).reduce((acc,t) => acc + t.total, 0);
+      const totalTips = tips.reduce((acc,t) => acc + t.total, 0);
+      return { todayTips, totalTips, history: tips };
+    }
+
+    function statusBadge(status) {
+      let classes = 'status-notice';
+      if (status === 'Low Stock' || status === getText('needsRestocking') || status === 'Pending') classes = 'status-warning';
+      if (status === 'Out of Stock' || status === 'Critical') classes = 'status-critical';
+      if (status === 'In Stock' || status === getText('sufficientStock') || status === 'Approved' || status === 'Resolved' || status === 'Present') classes = 'status-success';
+      if (status === 'In Progress') classes = 'status-info';
+      if (status === 'Active') classes = 'status-success';
+      if (status === 'On Leave' || status === getText('onLeaveStatus')) classes = 'status-warning';
+      if (status === 'Inactive') classes = 'status-muted';
+      return `<span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ${classes}">${status}</span>`;
+    }
+
+    function renderDashboard() {
+      applyLanguage();
+      state.currentPage = 'dashboard';
+      if (!state.activeUser) {
+        const user = validateSession();
+        if (!user) { clearSession(); return; }
+        state.activeUser = user;
+      }
+      const sections = getRoleSections();
+      if (!sections.some(item => item.key === state.selectedSection)) {
+        state.selectedSection = 'home';
+      }
+      const header = renderHeader();
+      let content = '';
+      if (state.activeUser.role === 'generalManager') content = renderKhaledContent();
+      if (state.activeUser.role === 'operationsManager') content = renderAhmedContent();
+      if (state.activeUser.role === 'hrManager') content = renderObadaContent();
+      appRoot.innerHTML = `${header}${content}`;
+      document.getElementById('logoutBtn').addEventListener('click', clearSession);
+      attachSidebarListeners();
+      attachActionListeners();
+      document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+      renderThemeButtons();
+    }
+
+    function attachSidebarListeners() {
+      document.querySelectorAll('button[data-key]').forEach(button => {
+        button.addEventListener('click', () => {
+          const key = button.getAttribute('data-key');
+          state.selectedSection = key;
+          renderDashboard();
+        });
+      });
+    }
+
+    function attachActionListeners() {
+      if (state.activeUser.role === 'generalManager') {
+        const changeButtons = document.querySelectorAll('.change-password-btn');
+        changeButtons.forEach(button => {
+          button.addEventListener('click', (event) => {
+            const account = button.dataset.account;
+            handlePasswordChange(account);
+          });
+        });
+      }
+      if (state.activeUser.role === 'operationsManager') {
+        document.getElementById('inventorySearch')?.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value.toLowerCase();
+          renderDashboard();
+        });
+        document.getElementById('inventoryFilter')?.addEventListener('change', (e) => {
+          state.filterStatus = e.target.value;
+          renderDashboard();
+        });
+        document.getElementById('addInventoryBtn')?.addEventListener('click', () => {
+          state.currentEdit = null;
+          openInventoryForm();
+        });
+        document.querySelectorAll('.inventory-edit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.currentEdit = btn.dataset.id;
+            openInventoryForm();
+          });
+        });
+        document.querySelectorAll('.inventory-delete-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if (confirm('Delete this item?')) {
+              deleteInventoryItem(id);
+            }
+          });
+        });
+        document.getElementById('consumptionForm')?.addEventListener('submit', handleConsumptionSubmit);
+        document.getElementById('complaintForm')?.addEventListener('submit', handleComplaintSubmit);
+        document.querySelectorAll('.complaint-detail-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            state.complaintDetail = id;
+            renderDashboard();
+          });
+        });
+        document.querySelectorAll('.complaint-status-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const action = btn.dataset.action;
+            updateComplaintStatus(id, action);
+          });
+        });
+      }
+      if (state.activeUser.role === 'hrManager') {
+        document.getElementById('employeeSearch')?.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value.toLowerCase();
+          renderDashboard();
+        });
+        document.getElementById('employeeFilter')?.addEventListener('change', (e) => {
+          state.filterStatus = e.target.value;
+          renderDashboard();
+        });
+        document.getElementById('addEmployeeBtn')?.addEventListener('click', () => {
+          state.currentEmployeeEdit = null;
+          openEmployeeForm();
+        });
+        document.querySelectorAll('.employee-edit-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.currentEmployeeEdit = btn.dataset.id;
+            openEmployeeForm();
+          });
+        });
+        document.querySelectorAll('.employee-delete-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if (confirm('Delete this employee?')) {
+              deleteEmployee(id);
+            }
+          });
+        });
+        document.getElementById('attendanceDate')?.addEventListener('change', (e) => {
+          state.currentAttendanceDate = e.target.value;
+          renderDashboard();
+        });
+        document.getElementById('attendanceForm')?.addEventListener('submit', handleAttendanceSubmit);
+        document.getElementById('tipsForm')?.addEventListener('submit', handleTipsSubmit);
+        document.querySelectorAll('.leave-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const action = btn.dataset.action;
+            updateLeaveRequest(id, action);
+          });
+        });
+        document.getElementById('leaveSearch')?.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value.toLowerCase();
+          renderDashboard();
+        });
+        document.getElementById('leaveFilter')?.addEventListener('change', (e) => {
+          state.filterStatus = e.target.value;
+          renderDashboard();
+        });
+      }
+    }
+
+    function handlePasswordChange(account) {
+      if (!requirePermission(canManagePasswords, 'Password management')) return;
+      const newPasswordInput = document.getElementById(`newPassword-${account}`);
+      const confirmPasswordInput = document.getElementById(`confirmPassword-${account}`);
+      const feedback = document.getElementById(`passwordFeedback-${account}`);
+      const newPassword = newPasswordInput.value.trim();
+      const confirmPassword = confirmPasswordInput.value.trim();
+      feedback.classList.add('hidden');
+      if (!newPassword || !confirmPassword) {
+        feedback.textContent = 'Enter both fields.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        feedback.textContent = 'Passwords do not match.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      if (newPassword.length < 6) {
+        feedback.textContent = 'Use at least 6 characters.';
+        feedback.classList.remove('hidden');
+        return;
+      }
+      const users = getStorage(STORAGE_KEYS.users, []);
+      const userIndex = users.findIndex(u => u.username === account);
+      if (userIndex < 0) return;
+      users[userIndex].password = newPassword;
+      setStorage(STORAGE_KEYS.users, users);
+      saveSession(state.activeUser);
+      feedback.textContent = 'Password updated successfully.';
+      feedback.classList.remove('hidden');
+      newPasswordInput.value = '';
+      confirmPasswordInput.value = '';
+    }
+
+    function openInventoryForm() {
+      if (!requirePermission(canManageInventory, 'Inventory management')) return;
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const item = inventory.find(i => i.id === state.currentEdit) || { name:'', category:'', quantity:'', unit:'', min:'', status:'In Stock' };
+      const formHtml = `
+        <div class="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
+          <div class="w-full max-w-2xl rounded-[28px] bg-white p-8 shadow-2xl relative">
+            <button id="closeInventoryForm" class="absolute top-4 right-4 text-critical font-semibold">âœ•</button>
+            <h2 class="text-2xl font-semibold text-wood mb-4">${state.currentEdit ? getText('editItem') : getText('addItem')}</h2>
+            <form id="inventoryForm" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-sage-muted mb-2">${getText('itemName')}</label>
+                <input name="name" value="${item.name}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-sage-muted mb-2">${getText('category')}</label>
+                <input name="category" value="${item.category}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+              </div>
+              <div class="grid grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('quantity')}</label>
+                  <input name="quantity" value="${item.quantity}" type="number" min="0" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('unit')}</label>
+                  <input name="unit" value="${item.unit}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('minStockLevel')}</label>
+                  <input name="min" value="${item.min}" type="number" min="0" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-sage-muted mb-2">${getText('stockStatus')}</label>
+                <select name="status" class="w-full rounded-3xl px-4 py-3 input-soft">
+                  <option ${item.status === 'In Stock' ? 'selected' : ''}>In Stock</option>
+                  <option ${item.status === 'Low Stock' ? 'selected' : ''}>Low Stock</option>
+                  <option ${item.status === 'Out of Stock' ? 'selected' : ''}>Out of Stock</option>
+                </select>
+              </div>
+              <div class="flex justify-end gap-3 pt-4">
+                <button type="button" id="cancelInventory" class="px-5 py-3 rounded-full border border-brand-border text-secondary">Cancel</button>
+                <button type="submit" class="px-5 py-3 rounded-full brand-button text-white">${getText('update')}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      appRoot.insertAdjacentHTML('beforeend', formHtml);
+      document.getElementById('closeInventoryForm').addEventListener('click', closeInventoryModal);
+      document.getElementById('cancelInventory').addEventListener('click', closeInventoryModal);
+      document.getElementById('inventoryForm').addEventListener('submit', handleInventoryForm);
+    }
+
+    function closeInventoryModal() {
+      document.querySelector('.fixed.inset-0')?.remove();
+    }
+
+    function handleInventoryForm(event) {
+      if (!requirePermission(canManageInventory, 'Inventory save')) return;
+      event.preventDefault();
+      const form = event.target;
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const data = {
+        name: form.name.value.trim(),
+        category: form.category.value.trim(),
+        quantity: Number(form.quantity.value) || 0,
+        unit: form.unit.value.trim(),
+        min: Number(form.min.value) || 0,
+        status: form.status.value
+      };
+      if (!data.name || !data.category || !data.unit) return;
+      if (state.currentEdit) {
+        const itemIndex = inventory.findIndex(i => i.id === state.currentEdit);
+        if (itemIndex >= 0) {
+          inventory[itemIndex] = { ...inventory[itemIndex], ...data };
+        }
+      } else {
+        const id = `inv-${Date.now()}`;
+        inventory.push({ ...data, id, history: [] });
+      }
+      setStorage(STORAGE_KEYS.inventory, inventory);
+      closeInventoryModal();
+      renderDashboard();
+    }
+
+    function deleteInventoryItem(id) {
+      if (!requirePermission(canManageInventory, 'Inventory delete')) return;
+      const inventory = getStorage(STORAGE_KEYS.inventory, []).filter(item => item.id !== id);
+      setStorage(STORAGE_KEYS.inventory, inventory);
+      renderDashboard();
+    }
+
+    function handleConsumptionSubmit(event) {
+      if (!requirePermission(canManageInventory, 'Consume inventory')) return;
+      event.preventDefault();
+      const select = document.getElementById('consumptionItem');
+      const quantityField = document.getElementById('consumptionQuantity');
+      const dateField = document.getElementById('consumptionDate');
+      const itemId = select.value;
+      const used = Number(quantityField.value);
+      const date = dateField.value;
+      if (!itemId || used <= 0 || !date) return;
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const item = inventory.find(i => i.id === itemId);
+      if (!item) return;
+      item.quantity = Math.max(0, item.quantity - used);
+      item.status = item.quantity === 0 ? 'Out of Stock' : item.quantity <= item.min ? 'Low Stock' : 'In Stock';
+      item.history = item.history || [];
+      item.history.unshift({ date, change: -used, note: 'Consumption recorded' });
+      setStorage(STORAGE_KEYS.inventory, inventory);
+      const consumption = getStorage(STORAGE_KEYS.consumption, []);
+      consumption.unshift({ id: `cons-${Date.now()}`, itemId, name: item.name, used, unit: item.unit, date });
+      setStorage(STORAGE_KEYS.consumption, consumption);
+      renderDashboard();
+    }
+
+    function handleComplaintSubmit(event) {
+      if (!requirePermission(canManageInventory, 'Submit complaint')) return;
+      event.preventDefault();
+      const title = document.getElementById('complaintTitle').value.trim();
+      const description = document.getElementById('complaintDescription').value.trim();
+      const priority = document.getElementById('complaintPriority').value;
+      if (!title || !description) return;
+      const complaints = getStorage(STORAGE_KEYS.complaints, []);
+      complaints.unshift({ id: `cmp-${Date.now()}`, title, description, date: new Date().toISOString().slice(0,10), status: 'Pending', priority });
+      setStorage(STORAGE_KEYS.complaints, complaints);
+      renderDashboard();
+    }
+
+    function updateComplaintStatus(id, action) {
+      if (!requirePermission(canManageInventory, 'Update complaint status')) return;
+      const complaints = getStorage(STORAGE_KEYS.complaints, []);
+      const complaint = complaints.find(c => c.id === id);
+      if (!complaint) return;
+      complaint.status = action === 'resolve' ? 'Resolved' : action === 'progress' ? 'In Progress' : complaint.status;
+      setStorage(STORAGE_KEYS.complaints, complaints);
+      renderDashboard();
+    }
+
+    function openEmployeeForm() {
+      if (!requirePermission(canManageHR, 'Employee management')) return;
+      const employees = getStorage(STORAGE_KEYS.employees, []);
+      const employee = employees.find(e => e.id === state.currentEmployeeEdit) || { name:'', title:'', department:'', phone:'', status:'Active' };
+      const formHtml = `
+        <div class="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
+          <div class="w-full max-w-2xl rounded-[28px] bg-white p-8 shadow-2xl relative">
+            <button id="closeEmployeeForm" class="absolute top-4 right-4 text-critical font-semibold">âœ•</button>
+            <h2 class="text-2xl font-semibold text-wood mb-4">${state.currentEmployeeEdit ? getText('editEmployee') : getText('addEmployee')}</h2>
+            <form id="employeeForm" class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-sage-muted mb-2">${getText('employeeName')}</label>
+                <input name="name" value="${employee.name}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('jobTitle')}</label>
+                  <input name="title" value="${employee.title}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('department')}</label>
+                  <input name="department" value="${employee.department}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('phoneNumber')}</label>
+                  <input name="phone" value="${employee.phone}" class="w-full rounded-3xl px-4 py-3 input-soft" required />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-sage-muted mb-2">${getText('employmentStatus')}</label>
+                  <select name="status" class="w-full rounded-3xl px-4 py-3 input-soft">
+                    <option ${employee.status === 'Active' ? 'selected' : ''}>Active</option>
+                    <option ${employee.status === 'On Leave' ? 'selected' : ''}>On Leave</option>
+                    <option ${employee.status === 'Inactive' ? 'selected' : ''}>Inactive</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex justify-end gap-3 pt-4">
+                <button type="button" id="cancelEmployee" class="px-5 py-3 rounded-full border border-brand-border text-secondary">Cancel</button>
+                <button type="submit" class="px-5 py-3 rounded-full brand-button text-white">${getText('update')}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+      appRoot.insertAdjacentHTML('beforeend', formHtml);
+      document.getElementById('closeEmployeeForm').addEventListener('click', closeEmployeeModal);
+      document.getElementById('cancelEmployee').addEventListener('click', closeEmployeeModal);
+      document.getElementById('employeeForm').addEventListener('submit', handleEmployeeForm);
+    }
+
+    function closeEmployeeModal() {
+      document.querySelector('.fixed.inset-0')?.remove();
+    }
+
+    function handleEmployeeForm(event) {
+      if (!requirePermission(canManageHR, 'Employee update')) return;
+      event.preventDefault();
+      const form = event.target;
+      const employees = getStorage(STORAGE_KEYS.employees, []);
+      const data = {
+        name: form.name.value.trim(),
+        title: form.title.value.trim(),
+        department: form.department.value.trim(),
+        phone: form.phone.value.trim(),
+        status: form.status.value
+      };
+      if (state.currentEmployeeEdit) {
+        const index = employees.findIndex(e => e.id === state.currentEmployeeEdit);
+        if (index >= 0) employees[index] = { ...employees[index], ...data };
+      } else {
+        employees.unshift({ id: `emp-${Date.now()}`, ...data });
+      }
+      setStorage(STORAGE_KEYS.employees, employees);
+      closeEmployeeModal();
+      renderDashboard();
+    }
+
+    function deleteEmployee(id) {
+      if (!requirePermission(canManageHR, 'Employee delete')) return;
+      const employees = getStorage(STORAGE_KEYS.employees, []).filter(e => e.id !== id);
+      setStorage(STORAGE_KEYS.employees, employees);
+      renderDashboard();
+    }
+
+    function handleAttendanceSubmit(event) {
+      if (!requirePermission(canManageHR, 'Attendance updates')) return;
+      event.preventDefault();
+      const employeeId = document.getElementById('attendanceEmployee').value;
+      const action = document.querySelector('input[name="attendanceAction"]:checked')?.value;
+      if (!employeeId || !action) return;
+      const employees = getStorage(STORAGE_KEYS.employees, []);
+      const employee = employees.find(e => e.id === employeeId);
+      if (!employee) return;
+      const attendance = getStorage(STORAGE_KEYS.attendance, []);
+      const today = state.currentAttendanceDate;
+      let record = attendance.find(r => r.employeeId === employeeId && r.date === today);
+      if (!record) {
+        record = { id: `att-${Date.now()}-${Math.random().toString(36).slice(2)}`, employeeId, name: employee.name, date: today, checkIn: '', checkOut: '', status: 'Present' };
+        attendance.push(record);
+      }
+      if (action === 'in') {
+        record.checkIn = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        record.status = 'Present';
+      } else {
+        record.checkOut = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+      setStorage(STORAGE_KEYS.attendance, attendance);
+      renderDashboard();
+    }
+
+    function handleTipsSubmit(event) {
+      if (!requirePermission(canManageHR, 'Tips distribution')) return;
+      event.preventDefault();
+      const total = Number(document.getElementById('tipsTotal').value);
+      const eligible = Array.from(document.querySelectorAll('input[name="eligibleEmployee"]:checked')).map(input => input.value);
+      if (!total || eligible.length === 0) return;
+      const share = Math.round((total / eligible.length) * 100) / 100;
+      const history = getStorage(STORAGE_KEYS.tipsHistory, []);
+      history.unshift({ id: `tip-${Date.now()}`, date: new Date().toISOString().slice(0,10), total, employees: eligible, share });
+      setStorage(STORAGE_KEYS.tipsHistory, history);
+      renderDashboard();
+    }
+
+    function updateLeaveRequest(id, action) {
+      if (!requirePermission(canManageHR, 'Leave decision')) return;
+      const leaveRequests = getStorage(STORAGE_KEYS.leaveRequests, []);
+      const request = leaveRequests.find(r => r.id === id);
+      if (!request) return;
+      request.status = action === 'approve' ? 'Approved' : 'Rejected';
+      setStorage(STORAGE_KEYS.leaveRequests, leaveRequests);
+      renderDashboard();
+    }
+
+    function renderKhaledContent() {
+      const sales = computeSalesSummary();
+      const inventory = computeInventorySummary();
+      const tips = computeTipsSummary();
+      const sections = [
+        { key: 'home', label: getText('dashboard') },
+        { key: 'sales', label: getText('sales') },
+        { key: 'inventory', label: getText('inventory') },
+        { key: 'tips', label: getText('tips') },
+        { key: 'passwordManagement', label: getText('passwordManagement') }
+      ];
+      const sidebar = renderSidebar(sections);
+      let main = '';
+      if (state.selectedSection === 'home') {
+        main = `
+          <div class="grid gap-6 lg:grid-cols-3">
+            ${metricCard(getText('todaySales'), formatCurrency(sales.todaySales), 'Today')}
+            ${metricCard(getText('weeklySales'), formatCurrency(sales.weeklySales), 'Week')}
+            ${metricCard(getText('monthlySales'), formatCurrency(sales.monthlySales), 'Month')}
+            ${metricCard(getText('totalInventoryItems'), inventory.total, '')}
+            ${metricCard(getText('lowStockItems'), inventory.lowStock, '')}
+            ${metricCard(getText('todaysTips'), formatCurrency(tips.todayTips), '')}
+            ${metricCard(getText('totalTips'), formatCurrency(tips.totalTips), '')}
+          </div>
+        `;
+      }
+      if (state.selectedSection === 'sales') {
+        main = renderKhaledSales(sales);
+      }
+      if (state.selectedSection === 'inventory') {
+        main = renderKhaledInventory(inventory.items);
+      }
+      if (state.selectedSection === 'tips') {
+        main = renderKhaledTips(tips);
+      }
+      if (state.selectedSection === 'passwordManagement') {
+        main = renderKhaledPasswordManagement();
+      }
+      return `
+        <div class="max-w-[1600px] mx-auto px-6 py-8 lg:py-10 grid gap-8 lg:grid-cols-[280px_1fr]">
+          ${sidebar}
+          <main class="space-y-6">
+            ${main}
+          </main>
+        </div>
+      `;
+    }
+
+    function metricCard(label, value, sub) {
+      return `
+        <div class="brand-card rounded-[28px] border border-brand-border p-6 shadow-sm">
+          <p class="text-sm text-warm">${label}</p>
+          <h3 class="mt-4 text-3xl font-semibold text-wood">${value}</h3>
+          ${sub ? `<span class="mt-2 inline-block text-sm text-secondary">${sub}</span>` : ''}
+        </div>
+      `;
+    }
+
+    function renderKhaledSales(sales) {
+      const chartPoints = sales.history.slice(0, 7).map(item => `<div class="space-y-2"><div class="h-32 w-8 ${chartHeight(item.amount)} chart-bar"></div><p class="text-xs text-secondary text-center">${item.date.slice(5)}</p></div>`).join('');
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('sales')}</h2>
+                <p class="text-sm text-secondary">${getText('sales')} overview and history.</p>
+              </div>
+              <div class="rounded-full bg-cream px-4 py-2 text-sm font-semibold text-warm">${getText('sales')} read-only view</div>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-3">
+              ${metricCard(getText('todaySales'), formatCurrency(sales.todaySales), '')}
+              ${metricCard(getText('weeklySales'), formatCurrency(sales.weeklySales), '')}
+              ${metricCard(getText('monthlySales'), formatCurrency(sales.monthlySales), '')}
+            </div>
+            <div class="mt-8">
+              <div class="rounded-[28px] bg-surface-alt p-5">
+                <div class="grid grid-cols-3 gap-4 items-end">
+                  ${chartPoints}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <h3 class="text-xl font-semibold text-wood mb-4">Sales History</h3>
+            <div class="space-y-3">
+              ${sales.history.map(item => `
+                <div class="rounded-3xl border border-brand-border p-4 bg-white">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <p class="text-sm text-secondary">${item.description}</p>
+                      <p class="text-sm text-warm-strong">${item.date}</p>
+                    </div>
+                    <p class="text-lg font-semibold text-wood">${formatCurrency(item.amount)}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function chartHeight(amount) {
+      const max = 1600;
+      const ratio = Math.min(1, amount / max);
+      return `h-[${Math.round(40 + ratio * 120)}px]`;
+    }
+
+    function renderKhaledInventory(items) {
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('inventory')}</h2>
+                <p class="text-sm text-secondary">Read-only inventory monitoring.</p>
+              </div>
+              <div class="rounded-full bg-cream-soft px-4 py-2 text-sm text-warm">Status overview</div>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-[28px] border border-brand-border">
+              <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-0 bg-surface-alt px-4 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-secondary">
+                <span>${getText('itemName')}</span>
+                <span>${getText('quantity')}</span>
+                <span>${getText('unit')}</span>
+                <span>${getText('stockStatus')}</span>
+                <span>${getText('date')}</span>
+              </div>
+              <div class="divide-y divide-brand-border/50 bg-white">
+                ${items.map(item => `
+                  <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-0 px-4 py-4 items-center text-sm text-secondary">
+                    <div>${item.name}</div>
+                    <div>${item.quantity}</div>
+                    <div>${item.unit}</div>
+                    <div>${statusBadge(item.status)}</div>
+                    <div>${item.history?.[0]?.date || '-'}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKhaledTips(tips) {
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('tips')}</h2>
+                <p class="text-sm text-secondary">Tips monitoring and history overview.</p>
+              </div>
+              <div class="rounded-full bg-sage-soft px-4 py-2 text-sm text-sage-dark">Read-only</div>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              ${metricCard(getText('todaysTips'), formatCurrency(tips.todayTips), '')}
+              ${metricCard(getText('totalTips'), formatCurrency(tips.totalTips), '')}
+            </div>
+          </div>
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <h3 class="text-xl font-semibold text-wood mb-4">${getText('tipsHistory')}</h3>
+            <div class="space-y-3">
+              ${tips.history.map(record => `
+                <div class="rounded-3xl border border-brand-border p-4 bg-white">
+                  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                      <p class="text-sm text-secondary">${record.date}</p>
+                      <p class="text-sm text-sage-dark">${getText('eligibleEmployees')}: ${record.employees.length}</p>
+                    </div>
+                    <div class="text-right">
+                      <p class="text-lg font-semibold text-wood">${formatCurrency(record.total)}</p>
+                      <p class="text-sm text-secondary">${getText('amountPerEmployee')}: ${formatCurrency(record.share)}</p>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKhaledPasswordManagement() {
+      return `
+        <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+          <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h2 class="text-2xl font-semibold text-wood">${getText('passwordManagement')}</h2>
+              <p class="text-sm text-secondary">Update manager credentials securely.</p>
+            </div>
+            <div class="rounded-full bg-rose-soft px-4 py-2 text-sm text-warm-strong">Editable only for authorized accounts</div>
+          </div>
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            ${['Ahmed','Obada'].map(account => `
+              <div class="rounded-3xl border border-brand-border p-5 bg-white shadow-sm">
+                <p class="text-sm uppercase tracking-[0.18em] text-sage-dark mb-4">${account}</p>
+                <div class="space-y-4">
+                  <div>
+                    <label class="block mb-2 text-sm text-sage-muted">${getText('newPassword')}</label>
+                    <input id="newPassword-${account}" type="password" class="w-full rounded-3xl px-4 py-3 input-soft" />
+                  </div>
+                  <div>
+                    <label class="block mb-2 text-sm text-sage-muted">${getText('confirmPassword')}</label>
+                    <input id="confirmPassword-${account}" type="password" class="w-full rounded-3xl px-4 py-3 input-soft" />
+                  </div>
+                  <button data-account="${account}" class="change-password-btn w-full rounded-3xl brand-button text-white py-3 text-sm font-semibold">${getText('changePassword')}</button>
+                  <p id="passwordFeedback-${account}" class="text-sm text-green-700 hidden"></p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAhmedContent() {
+      const inventory = computeInventorySummary();
+      const consumption = getStorage(STORAGE_KEYS.consumption, []);
+      const complaints = getStorage(STORAGE_KEYS.complaints, []);
+      const lowStockTomorrow = computePrediction().filter(item => item.status !== getText('sufficientStock')).length;
+      const pendingComplaints = complaints.filter(c => c.status === 'Pending').length;
+      const materialUsedToday = consumption.filter(entry => entry.date === new Date().toISOString().slice(0,10)).reduce((acc, entry) => acc + entry.used, 0);
+      const sections = [
+        { key: 'home', label: getText('dashboard') },
+        { key: 'inventory', label: getText('inventory') },
+        { key: 'materialConsumption', label: getText('materialConsumption') },
+        { key: 'complaints', label: getText('complaints') },
+        { key: 'prediction', label: getText('prediction') }
+      ];
+      const sidebar = renderSidebar(sections);
+      let main = '';
+      if (state.selectedSection === 'home') {
+        main = `
+          <div class="grid gap-6 lg:grid-cols-3">
+            ${metricCard(getText('totalInventoryItems'), inventory.total, '')}
+            ${metricCard(getText('lowStockItems'), inventory.lowStock, '')}
+            ${metricCard(getText('todaysConsumption'), `${materialUsedToday} ${getText('unit')}`, '')}
+            ${metricCard(getText('complaints'), pendingComplaints, getText('pending'))}
+            ${metricCard(getText('itemsNeedingRestock'), lowStockTomorrow, '')}
+          </div>
+        `;
+      }
+      if (state.selectedSection === 'inventory') {
+        main = renderAhmedInventory();
+      }
+      if (state.selectedSection === 'materialConsumption') {
+        main = renderAhmedConsumption();
+      }
+      if (state.selectedSection === 'complaints') {
+        main = renderAhmedComplaints();
+      }
+      if (state.selectedSection === 'prediction') {
+        main = renderAhmedPrediction();
+      }
+      return `
+        <div class="max-w-[1600px] mx-auto px-6 py-8 lg:py-10 grid gap-8 lg:grid-cols-[280px_1fr]">
+          ${sidebar}
+          <main class="space-y-6">
+            ${main}
+          </main>
+        </div>
+      `;
+    }
+
+    function renderAhmedInventory() {
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const filtered = inventory.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(state.searchQuery) || item.category.toLowerCase().includes(state.searchQuery);
+        const matchesFilter = state.filterStatus === 'All' || item.status === state.filterStatus;
+        return matchesSearch && matchesFilter;
+      });
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('inventoryManagement')}</h2>
+                <p class="text-sm text-secondary">Manage stock, add items, and update inventory data.</p>
+              </div>
+              <button id="addInventoryBtn" class="rounded-3xl brand-button text-white px-5 py-3 text-sm font-semibold">${getText('addItem')}</button>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <input id="inventorySearch" type="search" placeholder="${getText('searchPlaceholder')}" value="${state.searchQuery}" class="input-soft rounded-3xl px-4 py-3 w-full" />
+              <select id="inventoryFilter" class="input-soft rounded-3xl px-4 py-3 w-full">
+                <option ${state.filterStatus === 'All' ? 'selected' : ''}>All</option>
+                <option ${state.filterStatus === 'In Stock' ? 'selected' : ''}>In Stock</option>
+                <option ${state.filterStatus === 'Low Stock' ? 'selected' : ''}>Low Stock</option>
+                <option ${state.filterStatus === 'Out of Stock' ? 'selected' : ''}>Out of Stock</option>
+              </select>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-[28px] border border-brand-border bg-white">
+              <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr] gap-0 bg-sage-soft px-4 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-secondary">
+                <span>${getText('itemName')}</span>
+                <span>${getText('category')}</span>
+                <span>${getText('quantity')}</span>
+                <span>${getText('unit')}</span>
+                <span>${getText('stockStatus')}</span>
+                <span></span>
+              </div>
+              <div class="divide-y divide-brand-border/50">
+                ${filtered.length ? filtered.map(item => `
+                  <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr_1fr] gap-0 px-4 py-4 items-center text-sm text-sage-muted">
+                    <div>${item.name}</div>
+                    <div>${item.category}</div>
+                    <div>${item.quantity}</div>
+                    <div>${item.unit}</div>
+                    <div>${statusBadge(item.status)}</div>
+                    <div class="flex gap-2 justify-end">
+                      <button data-id="${item.id}" class="inventory-edit-btn px-3 py-2 rounded-2xl border border-brand-border text-sm text-sage-muted hover:bg-cream-soft">${getText('editItem')}</button>
+                      <button data-id="${item.id}" class="inventory-delete-btn px-3 py-2 rounded-2xl border border-brand-cream text-sm text-critical hover:bg-rose-soft">${getText('deleteItem')}</button>
+                    </div>
+                  </div>
+                `).join('') : `<div class="px-4 py-6 text-center text-sm text-warm">${getText('noRecords')}</div>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAhmedConsumption() {
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const consumption = getStorage(STORAGE_KEYS.consumption, []);
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('materialConsumption')}</h2>
+                <p class="text-sm text-secondary">Record used materials and maintain stock accuracy.</p>
+              </div>
+              <div class="rounded-full bg-sage-soft px-4 py-2 text-sm text-sage-dark">Automated stock update</div>
+            </div>
+            <form id="consumptionForm" class="mt-6 grid gap-4 md:grid-cols-3">
+              <select id="consumptionItem" class="input-soft rounded-3xl px-4 py-3 w-full" required>
+                <option value="">${getText('itemName')}</option>
+                ${inventory.map(item => `<option value="${item.id}">${item.name} (${item.quantity} ${item.unit})</option>`).join('')}
+              </select>
+              <input id="consumptionQuantity" type="number" min="0.1" step="0.1" placeholder="${getText('quantity')}" class="input-soft rounded-3xl px-4 py-3 w-full" required />
+              <input id="consumptionDate" type="date" value="${new Date().toISOString().slice(0,10)}" class="input-soft rounded-3xl px-4 py-3 w-full" required />
+              <div class="md:col-span-3 text-right">
+                <button type="submit" class="brand-button text-white rounded-3xl px-5 py-3">${getText('update')}</button>
+              </div>
+            </form>
+            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+              ${consumption.slice(0,4).map(entry => `
+                <div class="rounded-3xl border border-brand-border p-4 bg-white">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <p class="text-sm text-secondary">${entry.name}</p>
+                      <p class="text-xs text-warm">${entry.date}</p>
+                    </div>
+                    <p class="text-lg font-semibold text-wood">-${entry.used} ${entry.unit}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAhmedComplaints() {
+      const complaints = getStorage(STORAGE_KEYS.complaints, []);
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('complaints')}</h2>
+                <p class="text-sm text-secondary">Track customer issues and resolve them promptly.</p>
+              </div>
+              <div class="rounded-full bg-champagne px-4 py-2 text-sm text-accent-strong">Prompt review</div>
+            </div>
+            <form id="complaintForm" class="mt-6 grid gap-4 md:grid-cols-2">
+              <input id="complaintTitle" type="text" placeholder="${getText('title')}" class="input-soft rounded-3xl px-4 py-3 w-full" required />
+              <select id="complaintPriority" class="input-soft rounded-3xl px-4 py-3 w-full">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+              <textarea id="complaintDescription" rows="4" placeholder="${getText('description')}" class="input-soft rounded-3xl px-4 py-3 w-full" required></textarea>
+              <div class="flex items-end justify-end">
+                <button type="submit" class="brand-button text-white rounded-3xl px-5 py-3">${getText('addComplaint')}</button>
+              </div>
+            </form>
+            <div class="mt-8 space-y-4">
+              ${complaints.map(item => `
+                <div class="rounded-3xl border border-brand-border p-4 bg-white">
+                  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                    <div>
+                      <p class="font-semibold text-wood">${item.title}</p>
+                      <p class="text-sm text-secondary">${item.date} â€¢ ${item.priority}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 items-center">
+                      ${statusBadge(item.status)}
+                      <button data-id="${item.id}" class="complaint-detail-btn px-4 py-2 rounded-full border border-brand-border text-sm text-sage-muted">${getText('viewDetails')}</button>
+                      ${item.status !== 'Resolved' ? `<button data-id="${item.id}" data-action="resolve" class="complaint-status-btn px-4 py-2 rounded-full bg-sage-soft text-sage-dark text-sm">${getText('markResolved')}</button>` : ''}
+                    </div>
+                  </div>
+                  ${state.complaintDetail === item.id ? `<div class="mt-4 rounded-3xl bg-rose-soft p-4 text-sm text-warm">${item.description}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function computePrediction() {
+      const inventory = getStorage(STORAGE_KEYS.inventory, []);
+      const consumption = getStorage(STORAGE_KEYS.consumption, []);
+      const demandMap = {};
+      consumption.forEach(entry => {
+        if (!demandMap[entry.itemId]) demandMap[entry.itemId] = 0;
+        demandMap[entry.itemId] += entry.used;
+      });
+      return inventory.map(item => {
+        const demand = Math.max(2, Math.round((demandMap[item.id] || 0) * 1.15));
+        const recommended = Math.max(0, demand - item.quantity + 3);
+        let status = getText('sufficientStock');
+        if (item.quantity <= 0) status = getText('critical');
+        else if (item.quantity < demand) status = getText('needsRestocking');
+        return { ...item, estimated: demand, recommended, status };
+      });
+    }
+
+    function renderAhmedPrediction() {
+      const predictions = computePrediction();
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('prediction')}</h2>
+                <p class="text-sm text-secondary">A simple forecast for tomorrow's inventory needs.</p>
+              </div>
+              <div class="rounded-full bg-sage-soft px-4 py-2 text-sm text-sage-dark">Prototype insights</div>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-[28px] border border-brand-border bg-white">
+              <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-0 bg-table-header px-4 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-secondary">
+                <span>${getText('itemName')}</span>
+                <span>${getText('quantity')}</span>
+                <span>${getText('estimatedDemand')}</span>
+                <span>${getText('recommendedQuantity')}</span>
+                <span>${getText('predictionStatus')}</span>
+              </div>
+              <div class="divide-y divide-brand-border/50">
+                ${predictions.map(item => `
+                  <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-0 px-4 py-4 items-center text-sm text-sage-muted">
+                    <div>${item.name}</div>
+                    <div>${item.quantity} ${item.unit}</div>
+                    <div>${item.estimated}</div>
+                    <div>${item.recommended}</div>
+                    <div>${statusBadge(item.status)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderObadaContent() {
+      const employees = getStorage(STORAGE_KEYS.employees, []);
+      const attendance = getStorage(STORAGE_KEYS.attendance, []);
+      const tips = getStorage(STORAGE_KEYS.tipsHistory, []);
+      const leaveRequests = getStorage(STORAGE_KEYS.leaveRequests, []);
+      const today = new Date().toISOString().slice(0,10);
+      const present = attendance.filter(item => item.date === today && item.status === 'Present').length;
+      const absent = employees.length - present;
+      const onLeaveCount = employees.filter(emp => emp.status === 'On Leave').length;
+      const pendingLeaves = leaveRequests.filter(req => req.status === 'Pending').length;
+      const totalTipsDistributed = tips.reduce((acc, cur) => acc + cur.total, 0);
+      const sections = [
+        { key: 'home', label: getText('dashboard') },
+        { key: 'employees', label: getText('employees') },
+        { key: 'attendance', label: getText('attendance') },
+        { key: 'tipsDistribution', label: getText('tipsDistribution') },
+        { key: 'leaveManagement', label: getText('leaveManagement') },
+        { key: 'hrReports', label: getText('hrReports') }
+      ];
+      const sidebar = renderSidebar(sections);
+      let main = '';
+      if (state.selectedSection === 'home') {
+        main = `
+          <div class="grid gap-6 lg:grid-cols-3">
+            ${metricCard(getText('totalEmployees'), employees.length, '')}
+            ${metricCard(getText('presentToday'), present, '')}
+            ${metricCard(getText('absentToday'), absent, '')}
+            ${metricCard(getText('onLeave'), onLeaveCount, '')}
+            ${metricCard(getText('pendingLeave'), pendingLeaves, '')}
+            ${metricCard(getText('tipsDistributed'), formatCurrency(totalTipsDistributed), '')}
+          </div>
+        `;
+      }
+      if (state.selectedSection === 'employees') {
+        main = renderObadaEmployees();
+      }
+      if (state.selectedSection === 'attendance') {
+        main = renderObadaAttendance();
+      }
+      if (state.selectedSection === 'tipsDistribution') {
+        main = renderObadaTipsDistribution();
+      }
+      if (state.selectedSection === 'leaveManagement') {
+        main = renderObadaLeaveManagement();
+      }
+      if (state.selectedSection === 'hrReports') {
+        main = renderObadaReports();
+      }
+      return `
+        <div class="max-w-[1600px] mx-auto px-6 py-8 lg:py-10 grid gap-8 lg:grid-cols-[280px_1fr]">
+          ${sidebar}
+          <main class="space-y-6">
+            ${main}
+          </main>
+        </div>
+      `;
+    }
+
+    function renderObadaEmployees() {
+      const employees = getStorage(STORAGE_KEYS.employees, []).filter(emp => {
+        const search = state.searchQuery;
+        const matches = !search || emp.name.toLowerCase().includes(search) || emp.title.toLowerCase().includes(search) || emp.department.toLowerCase().includes(search);
+        const statusMatch = state.filterStatus === 'All' || emp.status === state.filterStatus;
+        return matches && statusMatch;
+      });
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('employeeManagement')}</h2>
+                <p class="text-sm text-secondary">Manage employee records and details.</p>
+              </div>
+              <button id="addEmployeeBtn" class="rounded-3xl brand-button text-white px-5 py-3 text-sm font-semibold">${getText('addEmployee')}</button>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <input id="employeeSearch" type="search" placeholder="${getText('searchPlaceholder')}" value="${state.searchQuery}" class="input-soft rounded-3xl px-4 py-3 w-full" />
+              <select id="employeeFilter" class="input-soft rounded-3xl px-4 py-3 w-full">
+                <option ${state.filterStatus === 'All' ? 'selected' : ''}>All</option>
+                <option ${state.filterStatus === 'Active' ? 'selected' : ''}>Active</option>
+                <option ${state.filterStatus === 'On Leave' ? 'selected' : ''}>On Leave</option>
+                <option ${state.filterStatus === 'Inactive' ? 'selected' : ''}>Inactive</option>
+              </select>
+            </div>
+            <div class="mt-6 overflow-hidden rounded-[28px] border border-brand-border bg-white">
+              <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-0 bg-table-header px-4 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-secondary">
+                <span>${getText('employeeName')}</span>
+                <span>${getText('jobTitle')}</span>
+                <span>${getText('department')}</span>
+                <span>${getText('phoneNumber')}</span>
+                <span>${getText('employmentStatus')}</span>
+              </div>
+              <div class="divide-y divide-brand-border/50">
+                ${employees.length ? employees.map(emp => `
+                  <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr_1fr] gap-0 px-4 py-4 items-center text-sm text-sage-muted">
+                    <div>${emp.name}</div>
+                    <div>${emp.title}</div>
+                    <div>${emp.department}</div>
+                    <div>${emp.phone}</div>
+                    <div class="flex items-center gap-2">${statusBadge(emp.status)}<button data-id="${emp.id}" class="employee-edit-btn px-3 py-2 rounded-2xl border border-brand-border text-sm text-sage-muted">${getText('editEmployee')}</button><button data-id="${emp.id}" class="employee-delete-btn px-3 py-2 rounded-2xl border border-brand-cream text-sm text-critical">${getText('deleteItem')}</button></div>
+                  </div>
+                `).join('') : `<div class="px-4 py-6 text-center text-sm text-warm">${getText('noRecords')}</div>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderObadaAttendance() {
+      const employees = getStorage(STORAGE_KEYS.employees, []);
+      const attendance = getStorage(STORAGE_KEYS.attendance, []).filter(item => item.date === state.currentAttendanceDate);
+      const present = attendance.filter(entry => entry.status === 'Present').length;
+      const absent = employees.length - present;
+      const late = attendance.filter(entry => entry.checkIn && entry.checkIn > '09:15').length;
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('attendance')}</h2>
+                <p class="text-sm text-secondary">Record check-ins and review attendance history.</p>
+              </div>
+              <div class="rounded-full bg-field-soft px-4 py-2 text-sm text-sage-dark">${getText('date')}: ${state.currentAttendanceDate}</div>
+            </div>
+            <form id="attendanceForm" class="mt-6 grid gap-4 md:grid-cols-3">
+              <select id="attendanceEmployee" class="input-soft rounded-3xl px-4 py-3 w-full" required>
+                <option value="">${getText('employeeName')}</option>
+                ${employees.map(emp => `<option value="${emp.id}">${emp.name}</option>`).join('')}
+              </select>
+              <div class="input-soft rounded-3xl px-4 py-3 flex items-center justify-between gap-3">
+                <label class="text-sm text-sage-muted">${getText('checkIn')}</label>
+                <input type="radio" name="attendanceAction" value="in" class="accent-brand" required />
+              </div>
+              <div class="input-soft rounded-3xl px-4 py-3 flex items-center justify-between gap-3">
+                <label class="text-sm text-sage-muted">${getText('checkOut')}</label>
+                <input type="radio" name="attendanceAction" value="out" class="accent-brand" />
+              </div>
+              <div>
+                <label class="block text-sm text-sage-muted mb-2">${getText('date')}</label>
+                <input id="attendanceDate" type="date" value="${state.currentAttendanceDate}" class="input-soft rounded-3xl px-4 py-3 w-full" />
+              </div>
+              <div class="md:col-span-2 flex items-end justify-end">
+                <button type="submit" class="brand-button rounded-3xl px-5 py-3 text-white">${getText('update')}</button>
+              </div>
+            </form>
+            <div class="mt-8 grid gap-4 sm:grid-cols-3">
+              ${metricCard(getText('presentToday'), present, '')}
+              ${metricCard(getText('absentToday'), absent, '')}
+              ${metricCard('Late Today', late, '')}
+            </div>
+            <div class="mt-8 overflow-hidden rounded-[28px] border border-brand-border bg-white">
+              <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-0 bg-table-header px-4 py-4 text-xs uppercase tracking-[0.18em] font-semibold text-secondary">
+                <span>${getText('employeeName')}</span>
+                <span>${getText('checkIn')}</span>
+                <span>${getText('checkOut')}</span>
+                <span>${getText('status')}</span>
+              </div>
+              <div class="divide-y divide-brand-border/50">
+                ${attendance.length ? attendance.map(entry => `
+                  <div class="grid grid-cols-[1.5fr_1fr_1fr_1fr] gap-0 px-4 py-4 items-center text-sm text-sage-muted">
+                    <div>${entry.name}</div>
+                    <div>${entry.checkIn || '-'}</div>
+                    <div>${entry.checkOut || '-'}</div>
+                    <div>${statusBadge(entry.status)}</div>
+                  </div>
+                `).join('') : `<div class="px-4 py-6 text-center text-sm text-warm">${getText('noRecords')}</div>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderObadaTipsDistribution() {
+      const employees = getStorage(STORAGE_KEYS.employees, []).filter(emp => emp.status === 'Active');
+      const tips = getStorage(STORAGE_KEYS.tipsHistory, []);
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('tipsDistribution')}</h2>
+                <p class="text-sm text-secondary">Distribute tips fairly among eligible employees.</p>
+              </div>
+              <div class="rounded-full bg-field-soft px-4 py-2 text-sm text-sage-dark">Equal share calculation</div>
+            </div>
+            <form id="tipsForm" class="mt-6 space-y-4">
+              <div class="grid gap-4 md:grid-cols-2">
+                <input id="tipsTotal" type="number" min="1" placeholder="${getText('totalTipsText')}" class="input-soft rounded-3xl px-4 py-3 w-full" required />
+                <div class="rounded-3xl border border-brand-border p-4 bg-rose-cream">
+                  <p class="text-sm text-secondary mb-2">${getText('eligibleEmployees')}</p>
+                  <div class="space-y-2 max-h-40 overflow-y-auto">
+                    ${employees.map(emp => `
+                      <label class="flex items-center gap-3 text-sm text-sage-muted">
+                        <input type="checkbox" name="eligibleEmployee" value="${emp.name}" class="accent-brand" />
+                        ${emp.name}
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="text-right">
+                <button type="submit" class="brand-button rounded-3xl px-5 py-3 text-white">${getText('confirmDistribution')}</button>
+              </div>
+            </form>
+            <div class="mt-8">
+              <h3 class="text-xl font-semibold text-wood mb-4">${getText('distributionHistory')}</h3>
+              <div class="space-y-3">
+                ${tips.map(record => `
+                  <div class="rounded-3xl border border-brand-border p-4 bg-white">
+                    <div class="grid gap-4 sm:grid-cols-2">
+                      <div>
+                        <p class="text-sm text-secondary">${record.date}</p>
+                        <p class="text-sm text-sage-dark">${getText('totalTipsText')}: ${formatCurrency(record.total)}</p>
+                      </div>
+                      <div class="text-right">
+                        <p class="text-sm text-secondary">${getText('eligibleEmployees')}: ${record.employees.length}</p>
+                        <p class="text-sm text-sage-dark">${getText('amountPerEmployee')}: ${formatCurrency(record.share)}</p>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderObadaLeaveManagement() {
+      const leaveRequests = getStorage(STORAGE_KEYS.leaveRequests, []).filter(req => {
+        const search = state.searchQuery;
+        const matches = !search || req.employeeName.toLowerCase().includes(search) || req.leaveType.toLowerCase().includes(search);
+        const statusMatch = state.filterStatus === 'All' || req.status === state.filterStatus;
+        return matches && statusMatch;
+      });
+      return `
+        <div class="space-y-6">
+          <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 class="text-2xl font-semibold text-wood">${getText('leaveManagement')}</h2>
+                <p class="text-sm text-secondary">Review leave requests and manage approvals.</p>
+              </div>
+              <div class="rounded-full bg-rose-soft px-4 py-2 text-sm text-warm">${getText('hrReview')}</div>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+              <input id="leaveSearch" type="search" placeholder="${getText('searchPlaceholder')}" value="${state.searchQuery}" class="input-soft rounded-3xl px-4 py-3 w-full" />
+              <select id="leaveFilter" class="input-soft rounded-3xl px-4 py-3 w-full">
+                <option ${state.filterStatus === 'All' ? 'selected' : ''}>All</option>
+                <option ${state.filterStatus === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option ${state.filterStatus === 'Approved' ? 'selected' : ''}>Approved</option>
+                <option ${state.filterStatus === 'Rejected' ? 'selected' : ''}>Rejected</option>
+              </select>
+            </div>
+            <div class="mt-8 space-y-4">
+              ${leaveRequests.length ? leaveRequests.map(req => `
+                <div class="rounded-3xl border border-brand-border p-4 bg-white">
+                  <div class="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <p class="font-semibold text-wood">${req.employeeName}</p>
+                      <p class="text-sm text-secondary">${req.leaveType} â€¢ ${req.start} - ${req.end} (${req.days} days)</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-end gap-2">
+                      ${statusBadge(req.status)}
+                      ${req.status === 'Pending' ? `<button data-id="${req.id}" data-action="approve" class="leave-action-btn px-4 py-2 rounded-full bg-sage-soft text-sage-dark text-sm">${getText('approve')}</button><button data-id="${req.id}" data-action="reject" class="leave-action-btn px-4 py-2 rounded-full bg-rose-soft text-critical text-sm">${getText('reject')}</button>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('') : `<div class="px-4 py-6 text-center text-sm text-warm">${getText('noRecords')}</div>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderObadaReports() {
+      const employees = getStorage(STORAGE_KEYS.employees, []);
+      const attendance = getStorage(STORAGE_KEYS.attendance, []).filter(item => item.date === new Date().toISOString().slice(0,10));
+      const tips = getStorage(STORAGE_KEYS.tipsHistory, []);
+      const leaveRequests = getStorage(STORAGE_KEYS.leaveRequests, []);
+      const present = attendance.filter(r => r.status === 'Present').length;
+      const absent = employees.length - present;
+      const onLeaveCount = employees.filter(emp => emp.status === 'On Leave').length;
+      const pendingLeaves = leaveRequests.filter(r => r.status === 'Pending').length;
+      const totalDistributed = tips.reduce((sum, item) => sum + item.total, 0);
+      return `
+        <div class="space-y-6">
+          <div class="grid gap-6 lg:grid-cols-3">
+            ${metricCard(getText('totalEmployees'), employees.length, '')}
+            ${metricCard(getText('active'), employees.filter(e => e.status === 'Active').length, '')}
+            ${metricCard(getText('presentToday'), present, '')}
+            ${metricCard(getText('absentToday'), absent, '')}
+            ${metricCard(getText('onLeave'), onLeaveCount, '')}
+            ${metricCard(getText('pendingLeave'), pendingLeaves, '')}
+          </div>
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+              <h3 class="text-xl font-semibold text-wood mb-4">Attendance</h3>
+              <div class="space-y-3">
+                ${reportBar('Present', present, employees.length, 'bar-present')}
+                ${reportBar('Absent', absent, employees.length, 'bar-absent')}
+                ${reportBar(getText('onLeave'), onLeaveCount, employees.length, 'bar-leave')}
+              </div>
+            </div>
+            <div class="brand-card rounded-[32px] border border-brand-border p-6 shadow-sm">
+              <h3 class="text-xl font-semibold text-wood mb-4">${getText('tipsDistributed')}</h3>
+              <p class="text-3xl font-semibold text-wood">${formatCurrency(totalDistributed)}</p>
+              <p class="text-sm text-secondary mt-2">${tips.length} ${getText('tipsHistory').toLowerCase()}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function reportBar(title, value, total, barClass) {
+      const width = total ? Math.round((value / total) * 100) : 0;
+      return `
+        <div>
+          <div class="flex items-center justify-between text-sm text-warm mb-2"><span>${title}</span><span>${value}</span></div>
+          <div class="h-3 rounded-full bg-cream-light overflow-hidden">
+            <div class="h-full ${barClass}" style="width:${width}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScreen() {
+      applyLanguage();
+      if (state.currentPage === 'splash') {
+        renderSplash();
+        setTimeout(() => {
+          state.currentPage = 'login';
+          renderLogin();
+        }, 2000);
+      } else if (state.currentPage === 'login') {
+        renderLogin();
+      } else {
+        renderDashboard();
+      }
+    }
+
+    initializeData();
+    const activeUser = validateSession();
+    if (activeUser) {
+      state.activeUser = activeUser;
+      state.currentPage = 'dashboard';
+      renderDashboard();
+    } else {
+      state.currentPage = 'splash';
+      renderScreen();
+    }
+  </script>
+</body>
+</html>
+
